@@ -8,12 +8,12 @@ For detailed documentation, check this: [logging_library](../directory_structure
 
 ## About Logging
 
-Logging library which handles cloud (e.g. sentry, crashanalytics) and local (e.g. Console/Terminal and Local Files For Device) Logs.
+Logging library which handles cloud (e.g. Sentry, Datadog, Firebase) and local (e.g. Console/Terminal and Local Files For Device) Logs.
 
 ::alert{type="info" class="p-4 mb-4 text-sm text-blue-800 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400" role="alert"}
 tip Cloud logging services
 
-- As of now we have implemented [Sentry](../directory_structure/vaahextendflutter/services/logging_library/_cloud/sentry_logging_service) & [Datadog](../directory_structure/vaahextendflutter/services/logging_library/_cloud/datadog_logging_service) to log and measure performance. Any other service is not available yet.
+- We have implemented [Sentry](../directory_structure/vaahextendflutter/services/logging_library/_cloud/sentry_logging_service.md), [Datadog](../directory_structure/vaahextendflutter/services/logging_library/_cloud/datadog_logging_service.md) and [Firebase](../directory_structure/vaahextendflutter/services/logging_library/_cloud/firebase_logging_service.md) to log and measure performance. It is selected with the `cloudLoggingService` env property.
 
 - To setup Sentry, refer to [this](../directory_structure/vaahextendflutter/services/logging_library/_cloud/sentry_logging_service.md#configuration).
 
@@ -65,7 +65,7 @@ Log.warning("warning");
 try {
   // code snippet
 } catch (error, stackTrace){
-  Log.exception(error, stackTrace: stackTrace);
+  Log.exception('error-message', throwable: error, stackTrace: stackTrace);
 }
 ```
 
@@ -124,9 +124,10 @@ Log.info('log', disableCloudLogging: true);
 ```dart
 catch (error, stackTrace){
     Log.exception(
-        error,
+        'error-message',
+        throwable: error,
         stackTrace: stackTrace,
-        hint: 'The exception is caught in ---',
+        hint: {'caught_in': '---'},
     )
 }
 ```
@@ -157,7 +158,7 @@ catch (error, stackTrace){
 
 - To disable all kind of tracing set `enableAutoPerformanceTracing` to `false`.
 
-- To record cold startup time and warm startup time set `autoAppStart` to `true`, check [this](../directory_structure/vaahextendflutter/services/performance_monitoring.md#startup-time) section.
+- Cold and warm startup time is recorded automatically, check [this](../directory_structure/vaahextendflutter/services/performance_monitoring.md#startup-time) section.
 
 - To record User Interaction set `enableUserInteractionTracing` to `true`, check [this](../directory_structure/vaahextendflutter/services/performance_monitoring.md#capture-user-interactions) section.
 

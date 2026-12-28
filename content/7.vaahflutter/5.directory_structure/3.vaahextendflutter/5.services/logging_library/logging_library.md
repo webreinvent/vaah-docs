@@ -12,11 +12,11 @@ Dependencies
 
 ## Overview
 
-- This is the central logging library which handles cloud (e.g. sentry, crashanalytics) and local (e.g. Console/Terminal and Local Files For Device) Logs.
+- This is the central logging library which handles cloud (Sentry, Datadog, Firebase) and local (e.g. Console/Terminal and Local Files For Device) Logs.
 
 ::alert{type="info" class="p-4 mb-4 text-sm text-blue-800 border border-blue-300 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400 dark:border-blue-800" role="alert"} 
  Cloud logging services
-- As of now we have implemented [Sentry](./_cloud/sentry_logging_service.md) to log and measure performance. Any other service is not available yet. To setup Sentry please check [this](./_cloud/sentry_logging_service.md#configuration).
+- As of now we have implemented [Sentry](./_cloud/sentry_logging_service.md), [Datadog](./_cloud/datadog_logging_service.md) and [Firebase](./_cloud/firebase_logging_service.md) to log and measure performance. Which one is used is selected via `cloudLoggingService` in the [environment](../../env.md). To setup Sentry please check [this](./_cloud/sentry_logging_service.md#configuration).
 - You can check out more details about it here: [Sentry](./_cloud/sentry_logging_service.md) and [Performance](../performance_monitoring.md)
 - Also to enable sentry & datadog; developer will have to pass `sentryConfig` `datadogConfig` in [environment](../../env.md).
 ::
@@ -61,7 +61,7 @@ Log.warning("warning");
 try {
   // code snippet
 } catch (error, stackTrace){
-  Log.exception(error, stackTrace: stackTrace);
+  Log.exception('Something went wrong', throwable: error, stackTrace: stackTrace);
 }
 ```
 
@@ -120,9 +120,10 @@ Log.info('log', disableCloudLogging: true);
 ```dart
 catch (error, stackTrace){
     Log.exception(
-        error,
+        'The exception is caught in ---',
+        throwable: error,
         stackTrace: stackTrace,
-        hint: 'The exception is caught in ---',
+        hint: {'source': 'someScreen'},
     )
 }
 ```
@@ -201,7 +202,7 @@ static void exception(
 
 ## Enviroment variables which control logging
 
-- depending on environment variables `enableLocalLogs` and `enableCloudLogs`, the content is logged. e.g. if `enableLocalLogs` in the [environment](../../env.md) is set to `false` then no local logs will be printed. if `enableCloudLogs` is set to `false` then no local logs will be printed.
+- depending on environment variables `enableLocalLogs` and `enableCloudLogs`, the content is logged. e.g. if `enableLocalLogs` in the [environment](../../env.md) is set to `false` then no local logs will be printed. if `enableCloudLogs` is set to `false` then no cloud logs will be sent.
 
 ## `logging_library.dart` Source code:
 
