@@ -13,4 +13,6 @@ This file stores the enums which are common for VaahExtedFlutter and used in mul
 
 ```dart
 enum InputSize { extraSmall, small, medium, large, extraLarge }
+
+enum ButtonType { primary, secondary, info, success, danger, warning, help, white }
 ```

@@ -40,7 +40,7 @@ Currently, three types of logging functions are there in abstract class `Logging
 
 ## LoggingService
 
-- This service is abstract class and is used to implement different cloud services. e.g. Sentry, Google CrashAnalytics, etc.
+- This service is abstract class and is used to implement different cloud services. e.g. Sentry, Datadog, Firebase, etc.
 
 - Check [here](../logging_library.md#how-to-add-new-cloud-service) how can you add new cloud logging service.
 
